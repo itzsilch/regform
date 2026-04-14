@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+</head>
+<body>
+
+    <h3>Форма регистрации</h3>
+
+    <form id="regForm">
+        <p>
+            <label>Логин:</label><br>
+            <input type="text" id="login">
+        </p>
+
+        <p>
+            <label>Пароль:</label><br>
+            <input type="password" id="password">
+        </p>
+
+        <p>
+            <label>Повтор пароля:</label><br>
+            <input type="password" id="confirm">
+        </p>
+
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+
+    <p id="result" style="color: red;"></p>
+
+    <script>
+        // получаем элементы
+        let form = document.getElementById('regForm');
+        let loginInp = document.getElementById('login');
+        let passInp = document.getElementById('password');
+        let confirmInp = document.getElementById('confirm');
+        let resultP = document.getElementById('result');
+
+        // функция проверки
+        form.onsubmit = function(event) {
+            event.preventDefault(); // не отправляем форму на сервер
+
+            let login = loginInp.value;
+            let pass = passInp.value;
+            let confirm = confirmInp.value;
+
+            let error = '';
+
+            // проверяем логин (не пустой)
+            if (login === '') {
+                error = 'Логин не может быть пустым';
+            }
+            // проверяем длину пароля
+            else if (pass.length < 8) {
+                error = 'Пароль должен быть минимум 8 символов';
+            }
+            // проверяем совпадение паролей
+            else if (pass !== confirm) {
+                error = 'Пароли не совпадают';
+            }
+
+            // выводим результат
+            if (error === '') {
+                resultP.style.color = 'green';
+                resultP.innerHTML = 'Успешно! Добро пожаловать, ' + login;
+                // очищаем форму
+                loginInp.value = '';
+                passInp.value = '';
+                confirmInp.value = '';
+            } else {
+                resultP.style.color = 'red';
+                resultP.innerHTML = error;
+            }
+        }
+    </script>
+
+</body>
+</html>
